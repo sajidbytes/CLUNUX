@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+best=$(python3 ~/.config/wal/pick_primary.py)
+
+sed -i "s/^set \$primary .*/set \$primary $best/" ~/.config/i3/colors
+
+i3-msg restart
+~/.config/polybar/launch.sh

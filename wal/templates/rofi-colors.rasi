@@ -1,0 +1,6 @@
+* {{
+    background: {background}FF;
+    foreground: {foreground}FF;
+    primary: {color4}FF;
+    selectclr: {color0}FF;
+}}

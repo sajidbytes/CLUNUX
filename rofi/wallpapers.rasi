@@ -1,0 +1,22 @@
+@import "~/.config/rofi/theme.rasi"
+@import "~/.config/rofi/config.rasi"
+
+window {
+    width: 60%;
+    height: 400px;
+}
+
+listview {
+    columns: 5;
+    lines: 2;
+    fixed-height: true;
+    spacing: 10px;
+}
+
+element {
+    orientation: horizontal;
+}
+
+element-icon {
+    size: 120px;
+}

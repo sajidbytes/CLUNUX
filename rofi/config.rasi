@@ -1,11 +1,20 @@
 configuration {
     font: "JetBrainsMono Nerd Font Mono 12";
     show-icons: true;
+    icon-theme: "Papirus-Dark";
     display-drun: "Apps";
     display-window: "Window";
     display-run: "Run";
     display-bluetooth: "Bluetooth";
     drun-display-format: "{name}";
+/*Disables cursor clicking outside mainbox*/
+ hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    
+    /* Re-enforce Escape inside the Rofi UI block */
+    kb-cancel: "Escape";
 }
 
-@theme "~/.config/rofi/theme.rasi"
+@import "~/.config/rofi/colors.rasi"
+@import "~/.config/rofi/theme.rasi"

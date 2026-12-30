@@ -1,0 +1,5 @@
+[Configuration]
+ColorBackground={{colors.surface.default}}
+ColorForeground={{colors.on_surface.default}}
+ColorCursor={{colors.primary.default}}
+ColorPalette={{base16.base00.default}};{{base16.base08.default}};{{base16.base0b.default}};{{base16.base0a.default}};{{base16.base0d.default}};{{base16.base0e.default}};{{base16.base0c.default}};{{base16.base05.default}};{{base16.base03.default}};{{base16.base08.default}};{{base16.base0b.default}};{{base16.base0a.default}};{{base16.base0d.default}};{{base16.base0e.default}};{{base16.base0c.default}};{{base16.base07.default}}

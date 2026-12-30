@@ -1,0 +1,95 @@
+@import url("file:///home/bub/.cache/wal/gtk.css");
+
+window, .background,
+menu, .menu,
+popover, .popover,
+menuitem, .menuitem {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+headerbar, .titlebar, toolbar, .toolbar {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+entry {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+    border-color: @theme_fg_color;
+}
+
+.xfce4-panel, #panel {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+.view, treeview {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+treeview header button, .view header button {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+    border-color: @theme_fg_color;
+}
+
+selection, .selected, *:selected {
+    background-color: @accent_color;
+    color: @theme_selected_fg_color;
+}
+
+dialog button, filechooser button, .background button,
+button.text-button {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+    border-color: @theme_fg_color;
+}
+
+button:hover {
+    background-color: @accent_color;
+    color: @theme_selected_fg_color;
+}
+
+filechooser, filechooser * {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+filechooser entry {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+    border-width: 1px;
+    border-style: solid;
+    border-color: @theme_fg_color;
+}
+
+filechooser button,
+filechooser .dialog-action-box button,
+filechooser headerbar button {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+    border-width: 1px;
+    border-style: solid;
+    border-color: @theme_fg_color;
+}
+
+filechooser .view, filechooser treeview,
+filechooser treeview header button,
+filechooser toolbar, filechooser actionbar {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+    border-color: @theme_fg_color;
+}
+
+filechooser treeview:hover,
+filechooser row:hover {
+    background-color: alpha(@theme_bg_color, 0.5);
+}
+
+filechooser treeview:selected,
+filechooser row:selected {
+    background-color: @accent_color;
+    color: @theme_selected_fg_color;
+}

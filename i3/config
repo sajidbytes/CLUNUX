@@ -1,44 +1,41 @@
 #-------START--------
+include ~/.config/i3/colors
 
 # Border
 default_border          pixel 3
-default_floating_border pixel 3
 smart_borders           on
 title_align             center
 gaps outer 2
 
 # Window Colors
-#                       Border  Bground Text    Indic.  Child
-client.focused          #f93d0e #f93d0e #ffffff #f93d0e #f93d0e
-client.unfocused        #6c008a #000000 #888888 #6c008a #6c008a
-client.focused_inactive #6c008a #090504 #888888 #6c008a #6c008a
-client.urgent           #9b0000 #9b0000 #ffffff #9b0000 #9b0000
-client.background       #000000
-
-
+#                       Border  Bground Text    Indic.  ChildBnd
+client.focused          #ed3437 #ed3437 #ffffff #ed3437 #ed3437
+client.unfocused        #535649 #535649 #888888 #535649 #535649
+client.focused_inactive #535649 #535649 #888888 #535649 #535649
 # FONT
 font pango:monospace 10
 
 ### Variables
+exec --no-startup-id xsetroot -xcf ~/.icons/Skyrim/cursors/default 24
+exec --no-startup-id dunst
 exec --no-startup-id xset s off
 exec --no-startup-id xset -dpms
 exec --no-startup-id xset s noblank #no-power-saver
 exec --no-startup-id "systemctl --user import-environment QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE"
 exec_always --no-startup-id xrdb -merge ~/.Xresources
-
+exec_always --no-startup-id ~/.config/i3/polybar.sh
 # Floating terminal
-exec_always --no-startup-id alacritty --class alt-alacritty
+#exec_always --no-startup-id alacritty --class alt-alacritty
+exec --no-startup-id alacritty --class alt-alacritty
 for_window [instance="alt-alacritty"] move scratchpad
 for_window [instance="alt-alacritty"] floating enable, resize set 50 ppt 80 ppt, move position 25 ppt 0 ppt
 
 # Autostart
 exec --no-startup-id autotiling
 exec --no-startup-id nm-applet --indicator
-exec --no-startup-id blueberry-tray
-exec --no-startup-id picom -b --config ~/.config/picom/picom.conf
-exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec --no-startup-id blueman-applet --indicator
 exec --no-startup-id xss-lock --transfer-sleep-lock -- betterlockscreen -l
-exec_always --no-startup-id bash -c 'test -f "$HOME/.fehbg" && bash "$HOME/.fehbg" || feh --randomize --bg-fill ~/Pictures/walls/* || xsetroot -solid "#000000"'
+exec_always --no-startup-id bash -c 'test -f "$HOME/.fehbg" && bash "$HOME/.fehbg" || xsetroot -solid "#000000"'
 
 
 ### Defaults
@@ -58,10 +55,17 @@ set $down   j
 ###----------CUSTOM KEYS----------
 
 # Screenshot
-bindsym Print exec --no-startup-id flameshot gui
-
+bindsym Mod1+s exec --no-startup-id flameshot gui
+#Screenrecord
+bindsym Mod1+shift+s exec --no-startup-id ~/.config/i3/screenshot.sh
 # Floating Window
 bindsym Mod1+t [instance="alt-alacritty"] scratchpad show
+#pywal-walpaper-picker
+bindsym $mod+shift+w exec --no-startup-id ~/.config/rofi/scripts/wallpaper-picker.sh
+
+# Meme picker
+bindsym $mod+shift+n exec --no-startup-id pkill -x rofi || ~/.config/i3/meme-picker.sh
+bindsym $mod+shift+m exec --no-startup-id flameshot gui -p $HOME/Pictures/Memes
 
 # Applications
 bindsym $mod+t          exec $term
@@ -80,7 +84,7 @@ bindsym ctrl+alt+delete exec i3-msg exit
 bindsym $mod+shift+c    reload
 
 # Window management
-bindsym $mod+q          kill
+bindsym $mod+Escape         kill
 bindsym $mod+h          focus left
 bindsym $mod+a          focus left
 bindsym $mod+Left       focus left

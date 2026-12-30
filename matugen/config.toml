@@ -1,0 +1,12 @@
+[config]
+mode = "dark"
+
+[templates.polybar]
+input_path = "~/.config/matugen/templates/polybar"
+output_path = "~/.config/polybar/colors.ini"
+post_hook = "polybar-msg cmd restart"
+
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+

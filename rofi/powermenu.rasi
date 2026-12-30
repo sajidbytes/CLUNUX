@@ -1,5 +1,5 @@
 @import "~/.config/rofi/theme.rasi"
-
+@import "~/.config/rofi/config.rasi"
 window {
     width: 300px;
 }
